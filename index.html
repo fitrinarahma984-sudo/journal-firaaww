@@ -1,9 +1,89 @@
-{
-  "name": "My Pink Journal - 30 Days",
-  "short_name": "Pink Journal",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#fff7f8",
-  "theme_color": "#f8dfe7",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
-}
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8dfe7">
+<title>My Pink Journal — 30 Hari</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--pink:#f4cbd8;--pink2:#ffeaf0;--rose:#c66f8c;--ink:#59434c;--cream:#fffaf7;--green:#dcefe4;--line:#f0dce3}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#fff5f7,#fffaf5 55%,#f5fbf7);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{padding:28px 18px 20px;text-align:center;background:linear-gradient(135deg,#f8dfe7,#fff0f3);border-radius:0 0 28px 28px}
+header .eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#a45d76;font-weight:700}
+h1{font-family:Georgia,serif;font-weight:500;font-size:32px;margin:8px 0 5px;color:#8d5268}
+header p{margin:0;font-size:14px}
+main{max-width:850px;margin:0 auto;padding:18px}
+.panel{background:#ffffffd9;border:1px solid var(--line);border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 7px 24px #bd8b9b12}
+.progressline{height:10px;background:#f7e8ed;border-radius:20px;overflow:hidden;margin-top:9px}.progressfill{height:100%;width:0;background:linear-gradient(90deg,#e8aabe,#b9ddc8);transition:width .2s}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:12px}
+.day{border:1px solid var(--line);background:#fff8fa;border-radius:12px;padding:10px 2px;color:#85576a;font-weight:700;cursor:pointer}
+.day.active{background:#dff0e5;border-color:#b8d9c4;color:#426b54}.day.done:after{content:" ✓";color:#568568}
+h2{font-size:18px;margin:0 0 12px;color:#9a5b72}
+h3{font-size:15px;margin:16px 0 8px}
+label{display:block;font-size:14px;margin:10px 0}
+input[type=checkbox]{accent-color:#bf7891;width:17px;height:17px;vertical-align:middle;margin-right:8px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fffdfd;color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+.moods{display:flex;gap:8px;flex-wrap:wrap}.mood{border:1px solid var(--line);background:#fff8fa;border-radius:20px;padding:8px 12px;cursor:pointer;color:var(--ink)}.mood.selected{background:#f8dfe7;border-color:#d99bb0}
+button{font:inherit}.small{font-size:12px;color:#997985}.save{border:0;border-radius:14px;padding:11px 17px;background:#cce6d5;color:#426b54;font-weight:700;cursor:pointer;margin-top:12px}
+footer{text-align:center;padding:20px;color:#a17e8b;font-size:12px}
+@media(min-width:650px){main{padding:24px}.days{grid-template-columns:repeat(10,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">little steps, every day</div><h1>My Pink Journal</h1><p>30 hari merawat diri dengan kebiasaan baik ♡</p></header>
+<main>
+<section class="panel">
+<h2>Perjalanan 30 Hari</h2>
+<div><strong id="count">0</strong> dari 30 hari tersimpan</div>
+<div class="progressline"><div class="progressfill" id="progress"></div></div>
+<div class="days" id="days"></div>
+<p class="small">Pilih hari untuk mengisi jurnal. Catatan tersimpan otomatis di perangkat ini.</p>
+</section>
+<section class="panel">
+<h2 id="dayTitle">Hari 1</h2>
+<p class="small">Tidak perlu sempurna. Lakukan yang terasa nyaman dan realistis untukmu.</p>
+<h3>Kebiasaan baik hari ini</h3>
+<div id="checks">
+<label><input type="checkbox" data-check="meal"> Makan teratur dan menikmati makanan yang beragam</label>
+<label><input type="checkbox" data-check="water"> Minum air sepanjang hari</label>
+<label><input type="checkbox" data-check="move"> Bergerak atau melakukan aktivitas yang menyenangkan</label>
+<label><input type="checkbox" data-check="rest"> Memberi waktu untuk istirahat yang cukup</label>
+<label><input type="checkbox" data-check="kind"> Melakukan satu hal baik untuk diri sendiri</label>
+</div>
+<h3>Catatan makan dan minum</h3>
+<textarea id="food" placeholder="Tulis makanan atau minuman yang kamu nikmati hari ini..."></textarea>
+<h3>Suasana hati</h3>
+<div class="moods" id="moods">
+<button class="mood" data-mood="Senang">Senang</button><button class="mood" data-mood="Tenang">Tenang</button><button class="mood" data-mood="Biasa saja">Biasa saja</button><button class="mood" data-mood="Lelah">Lelah</button><button class="mood" data-mood="Campur aduk">Campur aduk</button>
+</div>
+<h3>Hal yang aku syukuri hari ini</h3>
+<textarea id="gratitude" placeholder="Satu hal kecil yang membuat harimu berarti..."></textarea>
+<h3>Catatan untuk diri sendiri</h3>
+<textarea id="note" placeholder="Apa yang ingin kamu ingat dari hari ini?"></textarea>
+<button class="save" id="save">Simpan jurnal hari ini</button>
+<p class="small" id="status" aria-live="polite">Perubahan akan tersimpan otomatis.</p>
+</section>
+</main>
+<footer>Made with care ♡ My Pink Journal</footer>
+<script>
+const KEY='myPinkJournal30Days_v1';let current=1;let data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){data={}}
+const $=s=>document.querySelector(s);
+function blank(){return {checks:{},food:'',mood:'',gratitude:'',note:''}}
+function getDay(n){return data[n]||blank()}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));renderProgress();$('#status').textContent='Tersimpan di perangkat ini ♡'}
+function renderProgress(){let count=Object.keys(data).filter(k=>data[k]&&data[k].saved).length;$('#count').textContent=count;$('#progress').style.width=(count/30*100)+'%';document.querySelectorAll('.day').forEach(b=>b.classList.toggle('done',!!(data[b.dataset.day]&&data[b.dataset.day].saved)))}
+function renderDays(){let box=$('#days');box.innerHTML='';for(let n=1;n<=30;n++){let b=document.createElement('button');b.className='day'+(n===current?' active':'');b.textContent=n;b.dataset.day=n;b.addEventListener('click',()=>{current=n;renderDays();loadDay()});box.appendChild(b)}}
+function loadDay(){let d=getDay(current);$('#dayTitle').textContent='Hari '+current;document.querySelectorAll('[data-check]').forEach(c=>c.checked=!!d.checks[c.dataset.check]);$('#food').value=d.food||'';$('#gratitude').value=d.gratitude||'';$('#note').value=d.note||'';document.querySelectorAll('[data-mood]').forEach(b=>b.classList.toggle('selected',b.dataset.mood===d.mood))}
+function collect(){let d=getDay(current);d.checks={};document.querySelectorAll('[data-check]').forEach(c=>d.checks[c.dataset.check]=c.checked);d.food=$('#food').value;d.gratitude=$('#gratitude').value;d.note=$('#note').value;let selected=document.querySelector('.mood.selected');d.mood=selected?selected.dataset.mood:'';data[current]=d}
+function save(){collect();data[current].saved=true;persist();renderDays()}
+document.querySelectorAll('[data-check],#food,#gratitude,#note').forEach(el=>el.addEventListener('change',()=>{collect();persist()}));
+['food','gratitude','note'].forEach(id=>$('#'+id).addEventListener('input',()=>{collect();persist()}));
+document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mood]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');collect();persist()}));
+$('#save').addEventListener('click',save);
+renderDays();loadDay();renderProgress();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
